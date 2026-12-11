@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KPI card options</title>
+<link href="https://fonts.googleapis.com/css2?family=Zalando+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Zalando Sans',system-ui,sans-serif;background:#fafbf9;color:#171a17;padding:28px;max-width:1000px;margin:auto}
+h2{font-size:17px;font-weight:600;margin:26px 0 12px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.c{border-radius:18px;padding:20px;position:relative;overflow:hidden}
+.l{font-size:14px}.v{font-size:34px;font-weight:600;letter-spacing:-.02em}
+.top,.bot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{font-size:12px;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.up{background:#e4f6eb;color:#1f6b32}.flat{background:#eef0ee;color:#4f574f}
+
+/* A: like the first reference */
+.a .c{background:#fff;border:1px solid #e8eae6;box-shadow:0 2px 10px #0000000a}
+.a .bot{margin-top:30px;align-items:flex-end}.a .l{font-weight:500}.a .dots{color:#9aa09a;letter-spacing:1px}
+
+/* B: bold colour */
+.b .c{color:#fff;min-height:150px}
+.b .c:nth-child(1){background:#1f6f4a}.b .c:nth-child(2){background:#2d4ea8}.b .c:nth-child(3){background:#c25a12}
+.b .v{font-size:40px;margin:14px 0 6px}.b .l{opacity:.85}.b small{font-size:13px;opacity:.85}
+.b .c::after{content:'';position:absolute;right:-30px;bottom:-50px;width:140px;height:140px;border-radius:50%;border:22px solid #ffffff1a}
+
+/* C: with mini bar chart */
+.cc .c{background:#fff;border:1px solid #e8eae6;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.cc .v{margin:6px 0 10px;font-size:30px}.cc .l{color:#666d66}
+.bars{display:flex;gap:4px;align-items:flex-end;height:70px}
+.bars i{width:7px;border-radius:4px;background:var(--t)}.bars i:last-child{background:var(--s)}
+@media(max-width:700px){.row{grid-template-columns:1fr}}
+</style></head><body>
+
+<h2>A · Clean (closest to your first dashboard reference)</h2>
+<div class="row a">
+  <div class="c"><div class="top"><span class="l">Today's revenue</span><span class="dots">⋮</span></div><div class="bot"><span class="v">₹17,840</span><span class="pill up">↑ 30%</span></div></div>
+  <div class="c"><div class="top"><span class="l">Today's orders</span><span class="dots">⋮</span></div><div class="bot"><span class="v">41</span><span class="pill flat">0%</span></div></div>
+  <div class="c"><div class="top"><span class="l">Active orders</span><span class="dots">⋮</span></div><div class="bot"><span class="v">10</span><span class="pill flat">Live</span></div></div>
+</div>
+
+<h2>B · Bold colour</h2>
+<div class="row b">
+  <div class="c"><span class="l">Today's revenue</span><div class="v">₹17,840</div><small>↑ 30% more than yesterday</small></div>
+  <div class="c"><span class="l">Today's orders</span><div class="v">41</div><small>Same as yesterday</small></div>
+  <div class="c"><span class="l">Active orders</span><div class="v">10</div><small>Waiting to be served</small></div>
+</div>
+
+<h2>C · With mini charts</h2>
+<div class="row cc">
+  <div class="c" style="--s:#23804a;--t:#cfe9d9"><div><span class="l">Today's revenue</span><div class="v">₹17,840</div><span class="pill up">↑ 30%</span></div><div class="bars"><i style="height:45%"></i><i style="height:55%"></i><i style="height:66%"></i><i style="height:52%"></i><i style="height:58%"></i><i style="height:77%"></i><i style="height:100%"></i></div></div>
+  <div class="c" style="--s:#2f66d6;--t:#d3e0f8"><div><span class="l">Today's orders</span><div class="v">41</div><span class="pill flat">0%</span></div><div class="bars"><i style="height:55%"></i><i style="height:65%"></i><i style="height:76%"></i><i style="height:60%"></i><i style="height:72%"></i><i style="height:100%"></i><i style="height:100%"></i></div></div>
+  <div class="c" style="--s:#c96a0a;--t:#fadfc1"><div><span class="l">Active orders</span><div class="v">10</div><span class="pill flat">Live</span></div><div class="bars"><i style="height:30%"></i><i style="height:50%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:100%"></i></div></div>
+</div>
+</body></html>

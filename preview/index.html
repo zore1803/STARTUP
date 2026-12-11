@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Daily Brew — Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#5F7F5F;--deep:color-mix(in srgb,var(--accent) 45%,#0d1a12);--pale:color-mix(in srgb,var(--accent) 14%,#fff);--hot:#D9744A;--soft:#F7F8F5;--text:#222522;--line:#E8EAE6;--muted:#6d736c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:#fff;line-height:1.5}
+h1,h2,h3,.logo,.big{font-family:Fraunces,Georgia,serif;font-weight:600}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.hidden{display:none!important}
+
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:10px 20px;background:#16181a;color:#fff;font-size:13px}
+.tabs button{padding:6px 14px;border-radius:20px}
+.tabs button.on{background:#fff;color:#111}
+.swatches{display:flex;gap:8px;align-items:center}
+.swatches button{width:22px;height:22px;border-radius:50%;border:2px solid #fff}
+.swatches input{width:30px;height:26px;border:0;background:none;cursor:pointer}
+
+.wrap{max-width:1140px;margin:auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:16px}
+.logo{font-size:22px}.logo span{color:var(--hot)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:14px}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 22px;border-radius:30px;font-weight:500;font-size:14px}
+.btn.alt{background:#fff;color:var(--deep);border:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:40px 0 70px}
+.badge{display:inline-block;background:var(--pale);color:var(--deep);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:500}
+.hero h1{font-size:clamp(40px,6vw,66px);line-height:1.05;margin:20px 0;color:var(--deep)}
+.hero p{color:var(--muted);max-width:430px;margin-bottom:28px}
+.art{background:var(--pale);border-radius:200px 200px 24px 24px;aspect-ratio:1/1;overflow:hidden}
+.art img{width:100%;height:100%;object-fit:cover}
+.band{background:var(--soft);padding:64px 0}
+h2{font-size:34px;color:var(--deep);margin-bottom:20px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.pills button{padding:8px 18px;border-radius:20px;background:#fff;border:1px solid var(--line);font-size:14px}
+.pills button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.item{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;transition:.25s}
+.item:hover{transform:translateY(-4px);box-shadow:0 14px 30px #0000000f}
+.pic{display:block;width:100%;height:170px;object-fit:cover;border-radius:12px;background:var(--pale);margin-bottom:12px}
+.cat{display:flex;align-items:center;gap:10px}.cat img{width:32px;height:32px;border-radius:8px;object-fit:cover}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item small{color:var(--muted);display:block;margin-bottom:12px}
+.add{background:var(--accent);color:#fff;border-radius:20px;padding:6px 16px;font-size:13px}
+.reserve{background:var(--deep);color:#fff;padding:60px 0;text-align:center}
+.reserve h2{color:#fff}.reserve p{opacity:.8;margin-bottom:24px}
+
+.dash{display:grid;grid-template-columns:220px 1fr;background:var(--soft);min-height:100vh}
+aside{background:#fff;border-right:1px solid var(--line);padding:22px 14px}
+aside .logo{font-size:18px;padding:0 10px 22px}
+aside div.nav{padding:10px 12px;border-radius:10px;font-size:14px;color:var(--muted)}
+aside div.nav.on{background:var(--pale);color:var(--deep);font-weight:600}
+main{padding:22px;min-width:0}
+.cols{display:grid;gap:16px;margin-top:16px}
+.c3{grid-template-columns:repeat(3,1fr)}.c2{grid-template-columns:2fr 1fr}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.card h3{font-size:16px;margin-bottom:12px}
+.label{color:var(--muted);font-size:13px}
+.big{font-size:30px}
+.up{background:var(--pale);color:var(--deep);padding:3px 10px;border-radius:20px;font-size:12px}
+.chart{display:flex;align-items:flex-end;gap:12px;height:190px}
+.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:12px;color:var(--muted)}
+.chart i{display:block;background:var(--pale);border-radius:8px 8px 3px 3px;margin-bottom:6px}
+.chart .on i{background:var(--accent)}
+.list .row{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.list .row:last-child{border:0}
+.donut{width:150px;height:150px;border-radius:50%;margin:6px auto 14px;background:conic-gradient(var(--accent) 0 64%,var(--pale) 0);display:grid;place-items:center}
+.donut div{width:112px;height:112px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:500;font-size:12px}
+.hot{background:#fbeae3;color:#a8491f;padding:3px 10px;border-radius:20px;font-size:12px}
+
+@media(max-width:800px){
+ .hero,.c2,.c3,.dash{grid-template-columns:1fr}
+ nav ul,aside{display:none}
+}
+
+/* richer homepage */
+html{scroll-behavior:smooth}
+#site{overflow-x:clip}
+.hero h1{font-size:clamp(44px,7vw,82px)}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+.stats{display:flex;gap:36px;margin-top:36px}.stats b{display:block;font-family:Fraunces,serif;font-size:28px;color:var(--deep)}.stats span{font-size:13px;color:var(--muted)}
+.stage{position:relative}
+.float{position:absolute;display:flex;gap:12px;align-items:center;background:#fff;padding:12px 16px;border-radius:16px;box-shadow:0 18px 40px #0000001f;font-size:13px;animation:bob 4s ease-in-out infinite}
+.float img{width:48px;height:48px;border-radius:12px;object-fit:cover}
+.f1{left:-28px;bottom:56px}.f2{right:-8px;top:90px;animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.ticker{background:var(--deep);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;font-family:Fraunces,serif;font-size:20px}
+.ticker div{display:inline-block;animation:slide 25s linear infinite}
+.ticker span{margin:0 22px}
+@keyframes slide{to{transform:translateX(-50%)}}
+.eyebrow{color:var(--hot);font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-top:90px;padding-bottom:90px}
+.split h2{font-size:clamp(32px,4vw,48px);line-height:1.15}
+.split p{color:var(--muted);margin-bottom:24px}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.collage img{width:100%;height:340px;object-fit:cover;border-radius:160px 160px 18px 18px}
+.collage img+img{margin-top:48px;border-radius:18px 18px 160px 160px}
+.special{background:var(--pale);border-radius:28px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;margin:80px auto}
+.special>div{padding:52px}.special>img{width:100%;height:100%;min-height:300px;object-fit:cover}
+.price{font-family:Fraunces,serif;font-size:32px;margin:0 20px 0 0;vertical-align:middle}
+.quote{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+.quote p{font-family:Fraunces,serif;font-size:19px;margin:10px 0 16px}.stars{color:var(--hot);letter-spacing:3px}
+.book{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:12px;max-width:820px;margin:auto;background:#fff;padding:14px;border-radius:20px}
+.book input,.book select{font:inherit;padding:11px;border:1px solid var(--line);border-radius:12px;min-width:0;color:var(--text);background:#fff}
+#booked{min-height:24px;margin-top:14px}
+footer.wrap{padding-top:56px;padding-bottom:40px;font-size:14px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}footer p{color:var(--muted)}
+.reveal{opacity:0;transform:translateY(30px);transition:.7s ease}.reveal.show{opacity:1;transform:none}
+.pic{transition:.4s}.item:hover .pic{transform:scale(1.04)}
+@media(max-width:800px){
+ .split,.special,.foot,.book{grid-template-columns:1fr}
+ .split{gap:32px;padding-top:56px;padding-bottom:56px}
+ .special{margin:48px 20px}.special>div{padding:30px}
+ .f1{left:0}.f2{right:0}
+}
+@media(prefers-reduced-motion:reduce){.float,.ticker div{animation:none}}
+
+/* navbar */
+.top{position:sticky;top:var(--bar,52px);z-index:4;padding:12px 16px}
+.nav-pill{position:relative;max-width:1140px;margin:auto;padding:9px 10px 9px 12px;background:#ffffffd9;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:60px;box-shadow:0 10px 30px #00000012}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand .logo{font-size:20px;white-space:nowrap}
+.mark{width:40px;height:40px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font:italic 22px Fraunces,Georgia,serif}
+.links{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:40px}
+.links a{padding:8px 15px;border-radius:30px;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;transition:.2s}
+.links a:hover{color:var(--deep)}
+.links a.on{background:#fff;color:var(--deep);box-shadow:0 2px 8px #00000014}
+.actions{display:flex;align-items:center;gap:8px}
+.cart{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center}
+.cart b{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;border-radius:10px;background:var(--hot);color:#fff;font-size:11px;display:grid;place-items:center}
+.cta{text-decoration:none;white-space:nowrap}
+.burger{display:none;width:42px;height:42px;border-radius:50%;background:var(--deep);color:#fff}
+#home,#about,#menu-section,#book,#contact{scroll-margin-top:130px}
+@media(max-width:940px){
+ .links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px;box-shadow:0 18px 40px #0000001a}
+ .links.open{display:flex}
+ .burger{display:block}
+ .cta{display:none}
+}
+@media(max-width:380px){.brand .logo{font-size:16px}}
+
+/* dashboard */
+.dash{grid-template-columns:230px minmax(0,1fr)}
+aside{display:flex;flex-direction:column;gap:2px}
+aside div.nav{display:flex;align-items:center;gap:11px;cursor:pointer}
+aside div.nav:hover{background:var(--soft)}
+aside div.nav.on{background:var(--deep);color:#fff}
+aside em{margin-left:auto;font-style:normal;font-size:11px;background:var(--hot);color:#fff;border-radius:10px;padding:0 7px}
+.group{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);padding:14px 12px 6px}
+.me{display:flex;gap:10px;align-items:center;margin-top:24px;padding:12px;background:var(--soft);border-radius:14px;font-size:14px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--pale);color:var(--deep);display:grid;place-items:center;font-weight:600;flex:none}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+.head h2{margin:0;font-size:30px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools input{font:inherit;font-size:14px;padding:10px 16px;border:1px solid var(--line);border-radius:30px;background:#fff}
+.live,.ok{background:#e4f3e6;color:#1f6b32;padding:3px 10px;border-radius:20px;font-size:12px;white-space:nowrap}
+.c4{grid-template-columns:repeat(4,1fr)}
+.card{box-shadow:0 4px 16px #00000008}
+.kpi .label{margin-top:14px}
+.ib{width:38px;height:38px;border-radius:12px;background:var(--pale);color:var(--deep);display:grid;place-items:center}
+.row.end{align-items:flex-end}
+.spark{width:72px;height:30px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.seg{background:var(--soft);border-radius:20px;padding:3px;margin-bottom:12px}
+.seg button{font-size:12px;padding:4px 12px;border-radius:16px}.seg button.on{background:#fff;box-shadow:0 1px 5px #0000001a}
+.chart i{max-width:44px;width:100%;margin:0 auto 6px;background:color-mix(in srgb,var(--accent) 45%,#fff);border-radius:4px 4px 0 0;transition:.2s}
+.chart div:hover i{background:var(--deep)}
+.chart .on i{background:var(--accent)}
+.chart.short{height:150px}
+.legend{font-size:13px}.legend span{display:flex;align-items:center;gap:8px;padding:3px 0}.legend i{width:10px;height:10px;border-radius:3px}.legend b{margin-left:auto}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lane{background:var(--soft);border-radius:14px;padding:10px;min-height:150px}
+.lane h4{font-size:13px;display:flex;align-items:center;gap:8px;margin:2px 4px 10px}
+.lane h4 i{width:9px;height:9px;border-radius:50%}
+.lane h4 span{margin-left:auto;color:var(--muted)}
+.ticket{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;font-size:13px}
+.ticket p{color:var(--muted);margin:3px 0 9px}
+.ticket button{background:var(--pale);color:var(--deep);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600}
+.seller{display:flex;gap:12px;align-items:center;margin-bottom:14px;font-size:14px}
+.seller img{width:42px;height:42px;border-radius:10px;object-fit:cover}.seller>div{flex:1}
+.meter{height:6px;background:var(--soft);border-radius:4px;margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.meter.warn i{background:var(--hot)}
+.stock{margin-bottom:16px;font-size:14px}
+.wide{width:100%}
+.time{width:42px}
+@media(max-width:1100px){.c4{grid-template-columns:repeat(2,1fr)}.dash .c3{grid-template-columns:1fr}}
+@media(max-width:800px){.dash,.c4,.board,.dash .c2{grid-template-columns:1fr}aside{display:none}main{padding:16px}}
+
+/* sidebar pages */
+#subpage .body{margin-top:20px}
+#subpage table{min-width:560px}
+.scroll{overflow-x:auto}
+.mini{background:var(--pale);color:var(--deep);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;white-space:nowrap}
+.field{font:inherit;font-size:14px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;display:block;width:100%;max-width:340px;margin-bottom:14px}
+.form label{display:block;font-size:14px;font-weight:600;margin-bottom:16px}.form input{margin-top:6px}.form input[type=color]{display:block;width:60px;height:36px}
+.qr{text-align:center}
+.code{width:120px;height:120px;margin:0 auto 12px;border:8px solid #fff;outline:1px solid var(--line);background:repeating-conic-gradient(#222 0 25%,#fff 0 50%) 0 0/22px 22px}
+@media(max-width:800px){aside{display:flex;flex-direction:row;overflow-x:auto;border:0;border-bottom:1px solid var(--line);padding:8px}aside .logo,aside .group,aside .me{display:none}aside div.nav{flex:none}.dash{align-content:start}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="tabs">
+    <button class="on" data-view="site">Website</button>
+    <button data-view="dash">Owner Dashboard</button>
+  </div>
+  <div class="swatches">
+    <span>Brand colour</span>
+    <button style="background:#5F7F5F" data-c="#5F7F5F" title="Sage"></button>
+    <button style="background:#B4603A" data-c="#B4603A" title="Terracotta"></button>
+    <button style="background:#2F5D8C" data-c="#2F5D8C" title="Blue"></button>
+    <button style="background:#8A3B5C" data-c="#8A3B5C" title="Berry"></button>
+    <input type="color" id="picker" value="#5F7F5F" title="Any colour">
+  </div>
+</div>
+
+<section id="site">
+  <header class="top">
+    <nav class="nav-pill" aria-label="Main">
+      <a class="brand" href="#home"><span class="mark">B</span><span class="logo">The Daily Brew<span>.</span></span></a>
+      <div class="links" id="links">
+        <a href="#home" class="on">Home</a><a href="#about">About</a><a href="#menu-section">Menu</a><a href="#book">Reservations</a><a href="#contact">Contact</a>
+      </div>
+      <div class="actions">
+        <button class="cart" aria-label="Cart"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="count">0</b></button>
+        <a class="btn cta" href="#book">Book a table</a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+  <div class="wrap" id="home">
+    <div class="hero">
+      <div>
+        <span class="badge">● Open now · 8 am – 10 pm</span>
+        <h1>A little ritual.<br><em>A better day.</em></h1>
+        <p>Specialty coffee and artisan bakes, made fresh every morning. Order ahead or save yourself a table.</p>
+        <a class="btn" href="#menu-section" style="text-decoration:none">View menu →</a>
+        <a class="btn alt" href="#book" style="text-decoration:none">Reserve a table</a>
+        <div class="stats"><div><b>18 hr</b><span>slow cold brew</span></div><div><b>6 am</b><span>fresh bake daily</span></div><div><b>100%</b><span>arabica beans</span></div></div>
+      </div>
+      <div class="stage">
+        <div class="art"><img src="images/hero.jpg" alt="Three friends raising their coffees"></div>
+        <div class="float f1"><img src="images/croissant.jpg" alt=""><div><b>Butter Croissant</b><br>Fresh from the oven · ₹180</div></div>
+        <div class="float f2"><span class="stars">★</span><div><b>4.9 rating</b><br>Loved by regulars</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div><span>Specialty Coffee</span><span>✦</span><span>Artisan Bakery</span><span>✦</span><span>Good Moments</span><span>✦</span><span>All-day Breakfast</span><span>✦</span><span>Specialty Coffee</span><span>✦</span><span>Artisan Bakery</span><span>✦</span><span>Good Moments</span><span>✦</span><span>All-day Breakfast</span><span>✦</span><span>Specialty Coffee</span><span>✦</span><span>Artisan Bakery</span><span>✦</span><span>Good Moments</span><span>✦</span><span>All-day Breakfast</span><span>✦</span><span>Specialty Coffee</span><span>✦</span><span>Artisan Bakery</span><span>✦</span><span>Good Moments</span><span>✦</span><span>All-day Breakfast</span><span>✦</span></div></div>
+  <div class="wrap split reveal" id="about">
+    <div class="collage"><img src="images/flatwhite.jpg" alt="Flat whites on a wooden table"><img src="images/croissant.jpg" alt="Croissants dusted with sugar"></div>
+    <div>
+      <div class="eyebrow">Our story</div>
+      <h2>Slow mornings, made properly.</h2>
+      <p>We roast in small batches, fold our croissant dough by hand and keep a corner table warm for whoever needs it.</p>
+      <a class="btn" href="#book" style="text-decoration:none">Come visit us</a>
+    </div>
+  </div>
+  <div class="band" id="menu-section">
+    <div class="wrap reveal">
+      <h2>Today's menu</h2>
+      <div class="pills"><button class="on">All</button><button>Coffee</button><button>Bakery</button><button>Breakfast</button><button>Cold Brew</button></div>
+      <div class="grid" id="menu"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="special reveal">
+      <div>
+        <div class="eyebrow">This season</div>
+        <h2>Cold brew &amp; cream</h2>
+        <p style="margin-bottom:24px">Our 18-hour brew with a slow pour of vanilla cream. Here for a limited time.</p>
+        <span class="price">₹240</span><button class="btn" id="special">Add to cart</button>
+      </div>
+      <img src="images/coldbrew.jpg" alt="Iced cold brew with cream">
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap reveal">
+      <div class="eyebrow">Sample reviews</div>
+      <h2>What regulars say</h2>
+      <div class="grid">
+        <div class="quote"><span class="stars">★★★★★</span><p>“The croissants alone are worth the trip.”</p><b>Priya S.</b></div>
+        <div class="quote"><span class="stars">★★★★★</span><p>“My favourite place to work on a slow afternoon.”</p><b>Rohan M.</b></div>
+        <div class="quote"><span class="stars">★★★★★</span><p>“Scanned the QR, ordered, and coffee arrived in minutes.”</p><b>Ananya K.</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="reserve" id="book">
+    <div class="wrap reveal">
+      <h2>Save your favourite corner</h2>
+      <p>Book a table in under a minute.</p>
+      <form class="book" id="form">
+        <input type="date" required aria-label="Date">
+        <input type="time" required aria-label="Time" min="08:00" max="22:00">
+        <select aria-label="Guests"><option>2 guests</option><option>1 guest</option><option>3 guests</option><option>4 guests</option></select>
+        <button class="btn">Book table</button>
+      </form>
+      <div id="booked" role="status"></div>
+    </div>
+  </div>
+  <footer class="wrap foot" id="contact">
+    <div><div class="logo">The Daily Brew<span>.</span></div><p>A little ritual. A better day.</p></div>
+    <div><b>Hours</b><p>Every day<br>8 am – 10 pm</p></div>
+    <div><b>Visit</b><p>12 Garden Lane<br>Your City</p></div>
+  </footer>
+</section>
+
+<section id="dash" class="dash hidden">
+  <aside>
+    <div class="logo">The Daily Brew<span>.</span></div>
+    <div class="group">Manage</div><div class="nav on" data-page="Overview" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Overview</div><div class="nav" data-page="Orders" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Orders<em>7</em></div><div class="nav" data-page="Menu" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Menu</div><div class="nav" data-page="Inventory" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg>Inventory</div><div class="nav" data-page="Reservations" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14v14H5zM5 10h14M9 3v5M15 3v5"/></svg>Reservations</div>
+    <div class="group">Business</div><div class="nav" data-page="Customers" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1-4 4-5 8-5s7 1 8 5"/></svg>Customers</div><div class="nav" data-page="Offers" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12V4h8l8 8-8 8zM8 8h.01"/></svg>Offers</div><div class="nav" data-page="Staff" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c1-3 3-4 6-4s5 1 6 4M16 6a3 3 0 0 1 0 5M18 15c2 .5 3 2 3 4"/></svg>Staff</div><div class="nav" data-page="QR Codes" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 20h.01"/></svg>QR Codes</div><div class="nav" data-page="Settings" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg>Settings</div>
+    <div class="me"><span class="av">A</span><div><b>Aditya</b><br><span class="label">Owner</span></div></div>
+  </aside>
+  <main>
+    <div id="overview">
+    <div class="head">
+      <div><h2>Good morning ☕</h2><span class="label">Here's how your café is doing today · sample data</span></div>
+      <div class="tools"><input type="search" placeholder="Search orders, items…" aria-label="Search"><span class="live">● Café open</span><button class="btn">+ New order</button></div>
+    </div>
+    <div class="cols c4">
+      <div class="card kpi"><div class="row"><span class="ib"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12V4h8l8 8-8 8zM8 8h.01"/></svg></span><span class="up">↑ 12%</span></div><div class="label">Today's revenue</div><div class="row end"><span class="big">₹18,450</span><svg class="spark" viewBox="0 0 80 30" aria-hidden="true"><polyline points="0,24 13,20 26,22 40,14 53,16 66,8 80,4"/></svg></div></div>
+      <div class="card kpi"><div class="row"><span class="ib"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="up">↑ 8%</span></div><div class="label">Total orders</div><div class="row end"><span class="big">86</span><svg class="spark" viewBox="0 0 80 30" aria-hidden="true"><polyline points="0,22 13,23 26,16 40,18 53,11 66,13 80,6"/></svg></div></div>
+      <div class="card kpi"><div class="row"><span class="ib"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="up">↑ 4%</span></div><div class="label">Average order</div><div class="row end"><span class="big">₹215</span><svg class="spark" viewBox="0 0 80 30" aria-hidden="true"><polyline points="0,18 13,20 26,15 40,17 53,13 66,14 80,10"/></svg></div></div>
+      <div class="card kpi"><div class="row"><span class="ib"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1-4 4-5 8-5s7 1 8 5"/></svg></span><span class="up">↑ 3</span></div><div class="label">New customers</div><div class="row end"><span class="big">12</span><svg class="spark" viewBox="0 0 80 30" aria-hidden="true"><polyline points="0,25 13,19 26,21 40,17 53,19 66,10 80,8"/></svg></div></div>
+    </div>
+    <div class="cols c2">
+      <div class="card"><div class="row"><h3>Revenue (₹ thousand)</h3><div class="seg" id="range"><button class="on" data-r="week">Week</button><button data-r="year">6 months</button></div></div><div class="chart" id="chart"></div></div>
+      <div class="card"><h3>Payments today</h3>
+        <div class="donut"><div><b>₹18,450</b><span class="label">total</span></div></div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>UPI / online<b>64%</b></span><span><i style="background:var(--pale)"></i>Cash / card<b>36%</b></span></div>
+      </div>
+    </div>
+    <div class="cols"><div class="card"><div class="row"><h3>Live orders</h3><span class="label">Click an order's button to move it along</span></div><div class="board" id="board"></div></div></div>
+    <div class="cols c3">
+      <div class="card"><h3>Best sellers today</h3><div class="seller"><img src="images/flatwhite.jpg" alt=""><div><div class="row"><span>Flat White</span><b>28 sold</b></div><div class="meter"><i style="width:100%"></i></div></div></div><div class="seller"><img src="images/croissant.jpg" alt=""><div><div class="row"><span>Butter Croissant</span><b>21 sold</b></div><div class="meter"><i style="width:75%"></i></div></div></div><div class="seller"><img src="images/coldbrew.jpg" alt=""><div><div class="row"><span>Citrus Cold Brew</span><b>16 sold</b></div><div class="meter"><i style="width:57%"></i></div></div></div><div class="seller"><img src="images/toast.jpg" alt=""><div><div class="row"><span>Avocado Toast</span><b>9 sold</b></div><div class="meter"><i style="width:32%"></i></div></div></div></div>
+      <div class="card list"><h3>Upcoming reservations</h3><div class="row"><span class="cat"><b class="time">12:30</b><span>Sharma<br><span class="label">4 guests · Table 6</span></span></span><span class="ok">✓ Confirmed</span></div><div class="row"><span class="cat"><b class="time">13:15</b><span>Iyer<br><span class="label">2 guests · Table 2</span></span></span><span class="ok">✓ Confirmed</span></div><div class="row"><span class="cat"><b class="time">17:00</b><span>Fernandes<br><span class="label">6 guests · Table 9</span></span></span><span class="hot">◷ Pending</span></div><div class="row"><span class="cat"><b class="time">19:30</b><span>Khan<br><span class="label">2 guests · Table 4</span></span></span><span class="hot">◷ Pending</span></div></div>
+      <div class="card"><h3>Low stock</h3><div class="stock"><div class="row"><span>Oat milk</span><span class="hot">⚠ 2 L left</span></div><div class="meter warn"><i style="width:20%"></i></div></div><div class="stock"><div class="row"><span>Arabica beans</span><span class="hot">⚠ 1.5 kg left</span></div><div class="meter warn"><i style="width:15%"></i></div></div><div class="stock"><div class="row"><span>Butter</span><span class="hot">⚠ 800 g left</span></div><div class="meter warn"><i style="width:10%"></i></div></div><button class="btn alt wide">Create restock list</button></div>
+    </div>
+    <div class="cols c2">
+      <div class="card"><h3>Orders by hour</h3><div class="chart short" id="hours"></div></div>
+      <div class="card list"><h3>Staff on duty</h3><div class="row"><span class="cat"><span class="av">A</span>Aarav</span><span class="label">Barista</span></div><div class="row"><span class="cat"><span class="av">M</span>Meera</span><span class="label">Baker</span></div><div class="row"><span class="cat"><span class="av">K</span>Kabir</span><span class="label">Floor</span></div></div>
+    </div>
+  </div>
+    <div id="subpage" class="hidden"></div>
+  </main>
+</section>
+
+<script>
+const $=s=>document.querySelectorAll(s);
+const items=[['flatwhite','Flat White','Double shot, silky milk',210,'Coffee'],['croissant','Butter Croissant','Baked this morning',180,'Bakery'],['coldbrew','Citrus Cold Brew','18-hour steep, orange',220,'Cold Brew'],['toast','Avocado Toast','Sourdough, chilli flakes',320,'Breakfast'],['cappuccino','Cappuccino','Classic, cocoa dusted',200,'Coffee'],['muffin','Blueberry Muffin','Soft and warm',160,'Bakery']];
+let cart=0;
+function render(cat){
+  document.getElementById('menu').innerHTML=items.filter(i=>cat==='All'||i[4]===cat).map(([e,n,d,p])=>`<div class="item"><img class="pic" src="images/${e}.jpg" alt="${n}"><h3>${n}</h3><small>${d}</small><div class="row"><b>₹${p}</b><button class="add">Add</button></div></div>`).join('');
+}
+render('All');
+document.getElementById('menu').onclick=e=>{if(e.target.matches('.add'))document.getElementById('count').textContent=++cart};
+$('.pills button').forEach(b=>b.onclick=()=>{$('.pills button').forEach(x=>x.classList.toggle('on',x===b));render(b.textContent)});
+$('.tabs button').forEach(b=>b.onclick=()=>{$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['site','dash'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.view));scrollTo(0,0)});
+const setColor=c=>{document.documentElement.style.setProperty('--accent',c);document.getElementById('picker').value=c.toLowerCase()};
+$('.swatches button').forEach(b=>b.onclick=()=>setColor(b.dataset.c));
+document.getElementById('picker').oninput=e=>setColor(e.target.value);
+document.getElementById('special').onclick=()=>document.getElementById('count').textContent=++cart;
+document.getElementById('form').onsubmit=e=>{e.preventDefault();document.getElementById('booked').textContent='✓ Table requested (demo only)'};
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('show')),{threshold:.1});
+$('.reveal').forEach(el=>io.observe(el));
+const burger=document.getElementById('burger'),links=document.getElementById('links');
+const toggle=o=>{links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)};
+burger.onclick=()=>toggle(!links.classList.contains('open'));
+$('.links a').forEach(a=>a.onclick=()=>toggle(false));
+addEventListener('scroll',()=>{let cur='home';['about','menu-section','book','contact'].forEach(id=>{if(document.getElementById(id).getBoundingClientRect().top<250)cur=id});
+if(innerHeight+scrollY>=document.body.scrollHeight-5)cur='contact';
+$('.links a').forEach(a=>a.classList.toggle('on',a.hash==='#'+cur))},{passive:true});
+const bar=document.querySelector('.bar');
+new ResizeObserver(()=>document.documentElement.style.setProperty('--bar',bar.offsetHeight+'px')).observe(bar);
+function bars(id,data,unit){const max=Math.max(...data.map(d=>d[1]));
+document.getElementById(id).innerHTML=data.map(([l,v])=>`<div class="${v===max?'on':''}" title="${l}: ${unit(v)}"><span>${v===max?v:''}</span><i style="height:${v/max*75}%"></i>${l}</div>`).join('')}
+const revenue={week:[['Mon',12.4],['Tue',14.1],['Wed',13.2],['Thu',18.5],['Fri',21.3],['Sat',26.8],['Sun',24.2]],year:[['Jul',210],['Aug',240],['Sep',280],['Oct',320],['Nov',390],['Dec',300]]};
+bars('chart',revenue.week,v=>'₹'+v+'k');
+$('#range button').forEach(b=>b.onclick=()=>{$('#range button').forEach(x=>x.classList.toggle('on',x===b));bars('chart',revenue[b.dataset.r],v=>'₹'+v+'k')});
+bars('hours',[['8a',7],['10a',14],['12p',18],['2p',11],['4p',13],['6p',16],['8p',7]],v=>v+' orders');
+const lanes=[['New','#2a6fdb','Start'],['Preparing','#e08a1e','Mark ready'],['Ready','#2e8b47','Served']];
+let orders=[['#1045','Cappuccino × 2','Table 3',400,0],['#1044','Avocado toast, Latte','Table 7',520,0],['#1043','Blueberry muffin','Takeaway',160,1],['#1042','Flat white, Croissant','Table 1',390,1],['#1041','Cold brew × 2','Takeaway',440,2]];
+const board=document.getElementById('board');
+function drawBoard(){board.innerHTML=lanes.map(([name,c,act],i)=>{const o=orders.filter(x=>x[4]===i);return `<div class="lane"><h4><i style="background:${c}"></i>${name}<span>${o.length}</span></h4>${o.map(([id,item,where,total])=>`<div class="ticket"><div class="row"><b>${id} · ${where}</b><b>₹${total}</b></div><p>${item}</p><button data-id="${id}">${act} →</button></div>`).join('')||'<p class="label">Nothing here</p>'}</div>`}).join('')}
+board.onclick=e=>{const id=e.target.dataset.id;if(!id)return;const o=orders.find(x=>x[0]===id);o[4]++;drawBoard()};
+drawBoard();
+// sidebar pages
+const view=document.getElementById('subpage'), over=document.getElementById('overview');
+const pill=(t,good)=>`<span class="${good?'ok':'hot'}">${t}</span>`;
+const act=(a,i,t)=>`<button class="mini" data-a="${a}" data-i="${i}">${t}</button>`;
+const table=(head,rows)=>`<div class="card scroll"><table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr data-row>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const search=what=>`<input class="field" type="search" id="find" placeholder="Search ${what}…" aria-label="Search ${what}">`;
+const stockList=[['Oat milk',2,'L',8],['Arabica beans',1.5,'kg',5],['Butter',0.8,'kg',4],['Whole milk',18,'L',10],['Flour',22,'kg',10],['Blueberries',3,'kg',2]];
+const bookings=[['12:30','Sharma',4,6,true],['13:15','Iyer',2,2,true],['17:00','Fernandes',6,9,false],['19:30','Khan',2,4,false]];
+const customers=[['Priya S.',24,'₹6,840','Today'],['Rohan M.',17,'₹4,210','Yesterday'],['Ananya K.',11,'₹3,090','3 days ago'],['Vikram T.',6,'₹1,520','Last week']];
+const offers=[['Happy hour','20% off cold brew, 3–5 pm',true],['Breakfast combo','Toast + coffee for ₹450',true],['Weekend treat','Free muffin on orders over ₹600',false]];
+const team=[['Aarav','Barista','8 am – 4 pm',true],['Meera','Baker','6 am – 2 pm',true],['Kabir','Floor','12 – 10 pm',true],['Sana','Barista','2 – 10 pm',false]];
+const hiddenItems=new Set(); let tables=6, filter=-1, cafe='The Daily Brew';
+const pages={
+ Orders:()=>`<div class="pills">${['All','New','Preparing','Ready','Served'].map((n,i)=>`<button class="${filter===i-1?'on':''}" data-a="filter" data-i="${i-1}">${n}</button>`).join('')}</div>`+table(['ORDER','ITEMS','WHERE','TOTAL','STATUS',''],orders.filter(o=>filter<0||o[4]===filter).map(o=>[o[0],o[1],o[2],'₹'+o[3],pill(['New','Preparing','Ready','Served'][o[4]],o[4]>1),o[4]<3?act('order',o[0],['Start','Mark ready','Serve'][o[4]]):''])),
+ Menu:()=>`<div class="grid">${items.map(([img,n,d,p],i)=>`<div class="item"><img class="pic" src="images/${img}.jpg" alt="${n}"><h3>${n}</h3><small>${d}</small><div class="row"><b>₹${p}</b>${pill(hiddenItems.has(i)?'Sold out':'Available',!hiddenItems.has(i))}</div><br>${act('menu',i,hiddenItems.has(i)?'Mark available':'Mark sold out')}</div>`).join('')}</div>`,
+ Inventory:()=>table(['INGREDIENT','IN STOCK','MINIMUM','STATUS',''],stockList.map(([n,q,u,min],i)=>[n,q+' '+u,min+' '+u,pill(q<min?'Low':'OK',q>=min),act('stock',i,'Restock')])),
+ Reservations:()=>table(['TIME','NAME','GUESTS','TABLE','STATUS',''],bookings.map(([t,n,g,tb,c],i)=>[t,n,g,tb,pill(c?'Confirmed':'Pending',c),c?'':act('book',i,'Confirm')])),
+ Customers:()=>search('customers')+table(['NAME','VISITS','TOTAL SPENT','LAST VISIT'],customers),
+ Offers:()=>`<div class="grid">${offers.map(([n,d,on],i)=>`<div class="card"><h3>${n}</h3><p class="label">${d}</p><br><div class="row">${pill(on?'Active':'Paused',on)}${act('offer',i,on?'Pause':'Activate')}</div></div>`).join('')}</div>`,
+ Staff:()=>table(['NAME','ROLE','SHIFT','STATUS',''],team.map(([n,r,h,on],i)=>[n,r,h,pill(on?'On duty':'Off duty',on),act('staff',i,on?'Clock out':'Clock in')])),
+ 'QR Codes':()=>`<p class="label">Placeholder codes for the demo. They will not scan yet.</p><br><div class="grid">${Array.from({length:tables},(_,i)=>`<div class="card qr"><div class="code"></div><b>Table ${i+1}</b></div>`).join('')}</div><br><button class="btn" data-a="table">+ Add table</button>`,
+ Settings:()=>`<div class="card form"><label>Café name<input class="field" id="cafe" value="${cafe.replace(/"/g,'&quot;')}"></label><label>Brand colour<input type="color" id="brand" value="${document.getElementById('picker').value}"></label><p class="label">Changes apply to the website and dashboard straight away. They reset when you refresh.</p></div>`
+};
+let current='Overview';
+function show(name){
+  current=name;
+  over.classList.toggle('hidden',name!=='Overview');
+  view.classList.toggle('hidden',name==='Overview');
+  view.innerHTML=name==='Overview'?'':`<div class="head"><h2>${name}</h2></div><div class="body">${pages[name]()}</div>`;
+  $('aside .nav').forEach(n=>n.classList.toggle('on',n.dataset.page===name));
+  badge();
+}
+function badge(){document.querySelector('aside em').textContent=orders.filter(o=>o[4]<3).length}
+$('aside .nav').forEach(n=>{n.onclick=()=>{show(n.dataset.page);scrollTo(0,0)};n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();n.onclick()}}});
+view.onclick=e=>{
+  const {a,i}=e.target.dataset; if(!a)return;
+  if(a==='filter')filter=+i;
+  if(a==='order'){orders.find(o=>o[0]===i)[4]++;drawBoard()}
+  if(a==='menu')hiddenItems.has(+i)?hiddenItems.delete(+i):hiddenItems.add(+i);
+  if(a==='stock')stockList[i][1]=stockList[i][3]*2;
+  if(a==='book')bookings[i][4]=true;
+  if(a==='offer')offers[i][2]=!offers[i][2];
+  if(a==='staff')team[i][3]=!team[i][3];
+  if(a==='table')tables++;
+  show(current);
+};
+view.oninput=e=>{
+  const t=e.target;
+  if(t.id==='find')view.querySelectorAll('tr[data-row]').forEach(r=>r.classList.toggle('hidden',!r.textContent.toLowerCase().includes(t.value.toLowerCase())));
+  if(t.id==='brand')setColor(t.value);
+  if(t.id==='cafe'){cafe=t.value;$('.logo').forEach(l=>l.firstChild.nodeType===3&&(l.firstChild.textContent=cafe))}
+};
+board.addEventListener('click',badge);
+badge();
+</script>
+</body>
+</html>
